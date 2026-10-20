@@ -36,11 +36,13 @@ The charts below are **illustrative**: they show what an analyst can answer from
 
 The project separates fast iteration, isolated pull-request builds, and production runs:
 
-| Environment | Target | Database | Role | Warehouse | Materialization and data scope |
-|---|---|---|---|---|---|
-| Development | `dev` | `ANALYTICS_DEV` | `DEV` | `DEV_WH` | Views; staging data limited to `created_at >= 2014-12-19` |
-| CI | `ci` | `ANALYTICS_CI` | `CI_ROLE` | `CI_WH` | 1:1 with prod; isolated PR schema |
-| Production | `prod` | `ANALYTICS_PROD` | `TRANSFORMER` | `PROD_WH` | Staging/intermediate views; marts are tables; full data scope |
+| Environment | Target | Database | Role | Warehouse | Mart materialization | Test severity |
+|---|---|---|---|---|---|---|
+| Development | `dev` | `ANALYTICS_DEV` | `DEV` | `DEV_WH` | View | Warning |
+| CI | `ci` | `ANALYTICS_CI` | `CI_ROLE` | `CI_WH` | Table | Error |
+| Production | `prod` | `ANALYTICS_PROD` | `TRANSFORMER` | `PROD_WH` | Table | Error |
+
+note: Materialization and test severity are overridden at the model or test level where needed.
 
 ## CI/CD
 
