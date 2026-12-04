@@ -1,5 +1,5 @@
 WITH source AS (
-    SELECT * FROM {{ source('backend_db', 'orders') }}
+    SELECT * FROM {{ source('web_analytics', 'orders') }}
     {{ limit_data_in_dev('created_at') }}
 ),
 
